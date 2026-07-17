@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>draftkit — LoL draft assistant</title>
+<style>
+  :root {
+    --bg: #0e1117; --panel: #171c26; --panel2: #1e2532;
+    --text: #e6e9ef; --muted: #8b94a7; --accent: #4fc3f7;
+    --good: #6fdd8b; --bad: #ff7a7a; --border: #2a3242;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 1.5rem; background: var(--bg); color: var(--text);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  h1 { font-size: 1.3rem; margin: 0 0 .25rem; }
+  h1 span { color: var(--accent); }
+  .sub { color: var(--muted); margin-bottom: 1.25rem; font-size: .85rem; }
+  .layout { display: grid; grid-template-columns: minmax(300px, 420px) 1fr; gap: 1.25rem; }
+  @media (max-width: 820px) { .layout { grid-template-columns: 1fr; } }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; }
+  .panel h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 .75rem; }
+  table.picks { width: 100%; border-collapse: collapse; }
+  table.picks td { padding: .2rem .3rem; }
+  table.picks td:first-child { color: var(--muted); width: 5.5em; font-size: .85rem; }
+  input[type=text] {
+    width: 100%; padding: .35rem .5rem; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--panel2); color: var(--text);
+  }
+  input.bad-name { border-color: var(--bad); }
+  .bans-row { display: flex; gap: .5rem; margin-top: .25rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .5rem; }
+  .chip {
+    background: var(--panel2); border: 1px solid var(--border); border-radius: 999px;
+    padding: .1rem .6rem; font-size: .8rem; cursor: pointer;
+  }
+  .chip:hover { border-color: var(--bad); text-decoration: line-through; }
+  .rolebar { display: flex; gap: .4rem; margin-bottom: .75rem; flex-wrap: wrap; }
+  .rolebar button {
+    padding: .35rem .9rem; border-radius: 6px; border: 1px solid var(--border);
+    background: var(--panel2); color: var(--text); cursor: pointer; font-size: .85rem;
+  }
+  .rolebar button.active { background: var(--accent); color: #08222e; border-color: var(--accent); font-weight: 600; }
+  .suggestion { display: flex; align-items: baseline; gap: .7rem; padding: .45rem .3rem; border-bottom: 1px solid var(--border); }
+  .suggestion:last-child { border-bottom: none; }
+  .rank { color: var(--muted); width: 1.4em; text-align: right; font-size: .85rem; }
+  .champ { font-weight: 600; width: 8.5em; }
+  .score { font-variant-numeric: tabular-nums; width: 3.5em; }
+  .score.pos { color: var(--good); } .score.neg { color: var(--bad); } .score.zero { color: var(--muted); }
+  .reasons { display: flex; flex-wrap: wrap; gap: .3rem; }
+  .reason { font-size: .75rem; padding: .05rem .5rem; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+  .reason.counter { color: var(--good); border-color: #2f5c3c; }
+  .reason.vuln { color: var(--bad); border-color: #5c2f2f; }
+  .reason.synergy { color: var(--accent); border-color: #2f4c5c; }
+  button.reset { margin-top: .75rem; background: none; border: 1px solid var(--border); color: var(--muted); border-radius: 6px; padding: .3rem .8rem; cursor: pointer; }
+  .error { color: var(--bad); padding: 1rem; }
+  .empty { color: var(--muted); padding: .5rem .3rem; font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>draft<span>kit</span></h1>
+<div class="sub" id="subtitle">loading champion data…</div>
+
+<div class="layout">
+  <div>
+    <div class="panel">
+      <h2>Your team</h2>
+      <table class="picks" id="ally-picks"></table>
+    </div>
+    <div class="panel" style="margin-top:1rem">
+      <h2>Enemy team</h2>
+      <table class="picks" id="enemy-picks"></table>
+    </div>
+    <div class="panel" style="margin-top:1rem">
+      <h2>Bans</h2>
+      <div class="bans-row"><input type="text" id="ban-input" placeholder="type a champion and press Enter" list="champ-list"></div>
+      <div class="chips" id="ban-chips"></div>
+      <button class="reset" id="reset">reset draft</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Suggestions</h2>
+    <div class="rolebar" id="rolebar"></div>
+    <div id="suggestions"></div>
+  </div>
+</div>
+<datalist id="champ-list"></datalist>
+
+<script>
+// Mirrors draftkit/suggest.py — the Python engine is the source of truth.
+const ROLES = ["top", "jungle", "mid", "adc", "support"];
+const BOT_ROLES = new Set(["adc", "support"]);
+const BOT_PARTNER = { adc: "support", support: "adc" };
+const W = { counter: 1.0, vulnerability: 0.8, enemyBotPartner: 0.6, synergyPartner: 0.8, synergyTeam: 0.4 };
+
+const state = {
+  champions: {}, patches: [], edges: [],
+  ally: {}, enemy: {}, bans: new Set(), role: "top",
+};
+
+const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+function resolveName(query) {
+  const q = norm(query);
+  if (!q) return null;
+  const names = Object.keys(state.champions);
+  const exact = names.find(n => norm(n) === q);
+  if (exact) return exact;
+  const prefix = names.filter(n => norm(n).startsWith(q));
+  if (prefix.length === 1) return prefix[0];
+  const sub = names.filter(n => norm(n).includes(q));
+  return sub.length === 1 ? sub[0] : null;
+}
+
+function edgeStrength(e) {
+  if (e.score != null) return Math.max(-1, Math.min(1, e.score));
+  return 0; // per-patch stats aggregation lives in the Python engine
+}
+
+function counterStrength(a, b, lane) {
+  let best = 0;
+  for (const e of state.edges) {
+    if (e.type !== "counters" || e.source !== a || e.target !== b) continue;
+    if (lane && e.lane && e.lane !== lane) continue;
+    best = Math.max(best, edgeStrength(e));
+  }
+  return best;
+}
+
+function synergyStrength(a, b) {
+  let best = 0;
+  for (const e of state.edges) {
+    if (e.type !== "synergy") continue;
+    if ((e.source === a && e.target === b) || (e.source === b && e.target === a))
+      best = Math.max(best, edgeStrength(e));
+  }
+  return best;
+}
+
+function counterComponent(candidate, enemy, lane, weight, reasons) {
+  let score = 0;
+  const beats = counterStrength(candidate, enemy, lane);
+  if (beats > 0) {
+    score += W.counter * weight * beats;
+    reasons.push({ kind: "counter", text: `counters ${enemy} (+${beats.toFixed(2)})` });
+  }
+  const loses = counterStrength(enemy, candidate, lane);
+  if (loses > 0) {
+    score -= W.vulnerability * weight * loses;
+    reasons.push({ kind: "vuln", text: `countered by ${enemy} (−${loses.toFixed(2)})` });
+  }
+  return score;
+}
+
+function scoreCandidate(candidate, role) {
+  const lane = BOT_ROLES.has(role) ? "bot" : role;
+  const reasons = [];
+  let score = 0;
+  if (BOT_ROLES.has(role)) {
+    // Double counter: score against BOTH enemy bot laners.
+    if (state.enemy.adc) score += counterComponent(candidate, state.enemy.adc, lane, 1.0, reasons);
+    if (state.enemy.support) score += counterComponent(candidate, state.enemy.support, lane, W.enemyBotPartner, reasons);
+  } else if (state.enemy[role]) {
+    score += counterComponent(candidate, state.enemy[role], lane, 1.0, reasons);
+  }
+  const partnerRole = BOT_PARTNER[role];
+  for (const [allyRole, ally] of Object.entries(state.ally)) {
+    if (allyRole === role) continue;
+    const s = synergyStrength(candidate, ally);
+    if (s <= 0) continue;
+    const weight = allyRole === partnerRole ? W.synergyPartner : W.synergyTeam;
+    score += weight * s;
+    const label = allyRole === partnerRole ? "duo" : allyRole;
+    reasons.push({ kind: "synergy", text: `pairs with ${ally} [${label}] (+${s.toFixed(2)})` });
+  }
+  return { champion: candidate, score, reasons };
+}
+
+function unavailable() {
+  return new Set([...state.bans, ...Object.values(state.ally), ...Object.values(state.enemy)]);
+}
+
+function suggestions(role, limit = 12) {
+  const taken = unavailable();
+  return Object.values(state.champions)
+    .filter(c => c.roles.includes(role) && !taken.has(c.name))
+    .map(c => scoreCandidate(c.name, role))
+    .sort((a, b) => b.score - a.score || a.champion.localeCompare(b.champion))
+    .slice(0, limit);
+}
+
+// ---- rendering ----
+
+function pickRow(team, role) {
+  const current = state[team][role] || "";
+  return `<tr><td>${role}</td><td>
+    <input type="text" list="champ-list" data-team="${team}" data-role="${role}"
+           value="${current}" placeholder="—"></td></tr>`;
+}
+
+function render() {
+  document.getElementById("ally-picks").innerHTML = ROLES.map(r => pickRow("ally", r)).join("");
+  document.getElementById("enemy-picks").innerHTML = ROLES.map(r => pickRow("enemy", r)).join("");
+  document.getElementById("ban-chips").innerHTML =
+    [...state.bans].sort().map(b => `<span class="chip" data-ban="${b}" title="click to unban">${b}</span>`).join("");
+  document.getElementById("rolebar").innerHTML =
+    ROLES.map(r => `<button data-role="${r}" class="${r === state.role ? "active" : ""}">${r}</button>`).join("");
+
+  const items = suggestions(state.role);
+  const box = document.getElementById("suggestions");
+  if (!items.length) {
+    box.innerHTML = `<div class="empty">No candidates available for this role.</div>`;
+  } else {
+    box.innerHTML = items.map((s, i) => {
+      const cls = s.score > 0 ? "pos" : s.score < 0 ? "neg" : "zero";
+      const reasons = s.reasons.length
+        ? s.reasons.map(r => `<span class="reason ${r.kind}">${r.text}</span>`).join("")
+        : `<span class="reason">no matchup data yet</span>`;
+      return `<div class="suggestion"><span class="rank">${i + 1}</span>
+        <span class="champ">${s.champion}</span>
+        <span class="score ${cls}">${s.score >= 0 ? "+" : ""}${s.score.toFixed(2)}</span>
+        <span class="reasons">${reasons}</span></div>`;
+    }).join("");
+  }
+  bindInputs();
+}
+
+function bindInputs() {
+  document.querySelectorAll("input[data-team]").forEach(input => {
+    input.addEventListener("change", () => {
+      const { team, role } = input.dataset;
+      if (!input.value.trim()) { delete state[team][role]; render(); return; }
+      const name = resolveName(input.value);
+      if (name && !unavailable().has(name)) { state[team][role] = name; render(); }
+      else input.classList.add("bad-name");
+    });
+    input.addEventListener("input", () => input.classList.remove("bad-name"));
+  });
+  document.querySelectorAll(".chip[data-ban]").forEach(chip =>
+    chip.addEventListener("click", () => { state.bans.delete(chip.dataset.ban); render(); }));
+  document.querySelectorAll("#rolebar button").forEach(btn =>
+    btn.addEventListener("click", () => { state.role = btn.dataset.role; render(); }));
+}
+
+document.getElementById("ban-input").addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  const name = resolveName(e.target.value);
+  if (name && !unavailable().has(name)) { state.bans.add(name); e.target.value = ""; render(); }
+  else e.target.classList.add("bad-name");
+});
+document.getElementById("ban-input").addEventListener("input", e => e.target.classList.remove("bad-name"));
+document.getElementById("reset").addEventListener("click", () => {
+  state.ally = {}; state.enemy = {}; state.bans = new Set(); render();
+});
+
+async function boot() {
+  try {
+    const [champs, matchups] = await Promise.all([
+      fetch("../data/champions.json").then(r => r.json()),
+      fetch("../data/matchups.json").then(r => r.json()),
+    ]);
+    state.champions = champs.champions;
+    state.patches = champs.patches || [];
+    state.edges = matchups.edges;
+    document.getElementById("subtitle").textContent =
+      `${Object.keys(state.champions).length} champions · patches ${state.patches.join(", ")}` +
+      (champs.source === "seed" ? " · seed data (run scripts/fetch_ddragon.py for live champions)" : "");
+    document.getElementById("champ-list").innerHTML =
+      Object.keys(state.champions).sort().map(n => `<option value="${n}">`).join("");
+    render();
+  } catch (err) {
+    document.getElementById("subtitle").innerHTML =
+      `<span class="error">Could not load data/*.json — serve the repo root, e.g. <code>python -m http.server</code>, then open /web/.</span>`;
+  }
+}
+boot();
+</script>
+</body>
+</html>

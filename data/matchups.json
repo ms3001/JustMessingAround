@@ -1,0 +1,1512 @@
+{
+  "source": "seed",
+  "patches": [
+    "26.14",
+    "26.13",
+    "26.12"
+  ],
+  "edges": [
+    {
+      "source": "Malphite",
+      "target": "Riven",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.7
+    },
+    {
+      "source": "Malphite",
+      "target": "Yasuo",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.7
+    },
+    {
+      "source": "Malphite",
+      "target": "Tryndamere",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.6
+    },
+    {
+      "source": "Malphite",
+      "target": "Jax",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.5
+    },
+    {
+      "source": "Malphite",
+      "target": "Camille",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.5
+    },
+    {
+      "source": "Teemo",
+      "target": "Darius",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.7
+    },
+    {
+      "source": "Teemo",
+      "target": "Garen",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.6
+    },
+    {
+      "source": "Teemo",
+      "target": "Sett",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.6
+    },
+    {
+      "source": "Teemo",
+      "target": "Mordekaiser",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.6
+    },
+    {
+      "source": "Teemo",
+      "target": "Yorick",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.5
+    },
+    {
+      "source": "Kennen",
+      "target": "Darius",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.6
+    },
+    {
+      "source": "Kennen",
+      "target": "Mordekaiser",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.5
+    },
+    {
+      "source": "Kennen",
+      "target": "Sett",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.5
+    },
+    {
+      "source": "Vayne",
+      "target": "Darius",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.6
+    },
+    {
+      "source": "Vayne",
+      "target": "Sett",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.6
+    },
+    {
+      "source": "Vayne",
+      "target": "Mordekaiser",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.6
+    },
+    {
+      "source": "Fiora",
+      "target": "Ornn",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.7
+    },
+    {
+      "source": "Fiora",
+      "target": "Sion",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.7
+    },
+    {
+      "source": "Fiora",
+      "target": "Mordekaiser",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.6
+    },
+    {
+      "source": "Fiora",
+      "target": "Malphite",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.6
+    },
+    {
+      "source": "Fiora",
+      "target": "Shen",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.5
+    },
+    {
+      "source": "Gwen",
+      "target": "Ornn",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.6
+    },
+    {
+      "source": "Gwen",
+      "target": "Malphite",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.6
+    },
+    {
+      "source": "Gwen",
+      "target": "Sion",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.6
+    },
+    {
+      "source": "Gwen",
+      "target": "Shen",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.5
+    },
+    {
+      "source": "Darius",
+      "target": "Garen",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.5
+    },
+    {
+      "source": "Darius",
+      "target": "Yorick",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.5
+    },
+    {
+      "source": "Darius",
+      "target": "Sion",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.5
+    },
+    {
+      "source": "Renekton",
+      "target": "Riven",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.6
+    },
+    {
+      "source": "Renekton",
+      "target": "Yasuo",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.6
+    },
+    {
+      "source": "Renekton",
+      "target": "Jax",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.5
+    },
+    {
+      "source": "Renekton",
+      "target": "Camille",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.5
+    },
+    {
+      "source": "Garen",
+      "target": "Yasuo",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.5
+    },
+    {
+      "source": "Jax",
+      "target": "Tryndamere",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.7
+    },
+    {
+      "source": "Jax",
+      "target": "Camille",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.5
+    },
+    {
+      "source": "Jax",
+      "target": "Riven",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.5
+    },
+    {
+      "source": "Aatrox",
+      "target": "Sett",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.5
+    },
+    {
+      "source": "Aatrox",
+      "target": "Riven",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.5
+    },
+    {
+      "source": "Camille",
+      "target": "Ornn",
+      "type": "counters",
+      "lane": "top",
+      "score": 0.5
+    },
+    {
+      "source": "Malzahar",
+      "target": "Zed",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.7
+    },
+    {
+      "source": "Malzahar",
+      "target": "Yasuo",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.6
+    },
+    {
+      "source": "Malzahar",
+      "target": "Fizz",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.6
+    },
+    {
+      "source": "Malzahar",
+      "target": "Kassadin",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.6
+    },
+    {
+      "source": "Malzahar",
+      "target": "Akali",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.6
+    },
+    {
+      "source": "Malzahar",
+      "target": "Sylas",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.5
+    },
+    {
+      "source": "Lissandra",
+      "target": "Yasuo",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.7
+    },
+    {
+      "source": "Lissandra",
+      "target": "Zed",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.6
+    },
+    {
+      "source": "Lissandra",
+      "target": "Fizz",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.6
+    },
+    {
+      "source": "Lissandra",
+      "target": "Akali",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.7
+    },
+    {
+      "source": "Lissandra",
+      "target": "Diana",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.6
+    },
+    {
+      "source": "Lissandra",
+      "target": "Sylas",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.5
+    },
+    {
+      "source": "Annie",
+      "target": "Yasuo",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.5
+    },
+    {
+      "source": "Annie",
+      "target": "Zed",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.5
+    },
+    {
+      "source": "Galio",
+      "target": "Ahri",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.6
+    },
+    {
+      "source": "Galio",
+      "target": "Fizz",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.6
+    },
+    {
+      "source": "Galio",
+      "target": "LeBlanc",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.6
+    },
+    {
+      "source": "Galio",
+      "target": "Akali",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.5
+    },
+    {
+      "source": "Galio",
+      "target": "Sylas",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.5
+    },
+    {
+      "source": "Kassadin",
+      "target": "Syndra",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.5
+    },
+    {
+      "source": "Kassadin",
+      "target": "Viktor",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.5
+    },
+    {
+      "source": "Kassadin",
+      "target": "Vex",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.5
+    },
+    {
+      "source": "Kassadin",
+      "target": "Annie",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.5
+    },
+    {
+      "source": "Zed",
+      "target": "Syndra",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.6
+    },
+    {
+      "source": "Zed",
+      "target": "Viktor",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.6
+    },
+    {
+      "source": "Zed",
+      "target": "Orianna",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.5
+    },
+    {
+      "source": "Fizz",
+      "target": "Viktor",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.6
+    },
+    {
+      "source": "Fizz",
+      "target": "Orianna",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.6
+    },
+    {
+      "source": "Fizz",
+      "target": "Syndra",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.6
+    },
+    {
+      "source": "Fizz",
+      "target": "Ahri",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.5
+    },
+    {
+      "source": "Ahri",
+      "target": "Yasuo",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.5
+    },
+    {
+      "source": "LeBlanc",
+      "target": "Syndra",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.6
+    },
+    {
+      "source": "LeBlanc",
+      "target": "Viktor",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.6
+    },
+    {
+      "source": "LeBlanc",
+      "target": "Orianna",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.5
+    },
+    {
+      "source": "Diana",
+      "target": "Viktor",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.5
+    },
+    {
+      "source": "Vex",
+      "target": "Yasuo",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.7
+    },
+    {
+      "source": "Vex",
+      "target": "Zed",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.5
+    },
+    {
+      "source": "Vex",
+      "target": "Akali",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.6
+    },
+    {
+      "source": "Vex",
+      "target": "Diana",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.6
+    },
+    {
+      "source": "Vex",
+      "target": "Fizz",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.6
+    },
+    {
+      "source": "Akali",
+      "target": "Viktor",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.5
+    },
+    {
+      "source": "Akali",
+      "target": "Syndra",
+      "type": "counters",
+      "lane": "mid",
+      "score": 0.5
+    },
+    {
+      "source": "Rammus",
+      "target": "Master Yi",
+      "type": "counters",
+      "lane": "jungle",
+      "score": 0.8
+    },
+    {
+      "source": "Rammus",
+      "target": "Graves",
+      "type": "counters",
+      "lane": "jungle",
+      "score": 0.6
+    },
+    {
+      "source": "Rammus",
+      "target": "Kha'Zix",
+      "type": "counters",
+      "lane": "jungle",
+      "score": 0.6
+    },
+    {
+      "source": "Rammus",
+      "target": "Nocturne",
+      "type": "counters",
+      "lane": "jungle",
+      "score": 0.6
+    },
+    {
+      "source": "Rammus",
+      "target": "Lee Sin",
+      "type": "counters",
+      "lane": "jungle",
+      "score": 0.5
+    },
+    {
+      "source": "Vi",
+      "target": "Master Yi",
+      "type": "counters",
+      "lane": "jungle",
+      "score": 0.6
+    },
+    {
+      "source": "Vi",
+      "target": "Kha'Zix",
+      "type": "counters",
+      "lane": "jungle",
+      "score": 0.6
+    },
+    {
+      "source": "Vi",
+      "target": "Evelynn",
+      "type": "counters",
+      "lane": "jungle",
+      "score": 0.6
+    },
+    {
+      "source": "Vi",
+      "target": "Graves",
+      "type": "counters",
+      "lane": "jungle",
+      "score": 0.5
+    },
+    {
+      "source": "Kha'Zix",
+      "target": "Lee Sin",
+      "type": "counters",
+      "lane": "jungle",
+      "score": 0.5
+    },
+    {
+      "source": "Kha'Zix",
+      "target": "Graves",
+      "type": "counters",
+      "lane": "jungle",
+      "score": 0.5
+    },
+    {
+      "source": "Kha'Zix",
+      "target": "Elise",
+      "type": "counters",
+      "lane": "jungle",
+      "score": 0.5
+    },
+    {
+      "source": "Kha'Zix",
+      "target": "Evelynn",
+      "type": "counters",
+      "lane": "jungle",
+      "score": 0.5
+    },
+    {
+      "source": "Warwick",
+      "target": "Elise",
+      "type": "counters",
+      "lane": "jungle",
+      "score": 0.5
+    },
+    {
+      "source": "Warwick",
+      "target": "Lee Sin",
+      "type": "counters",
+      "lane": "jungle",
+      "score": 0.5
+    },
+    {
+      "source": "Warwick",
+      "target": "Kha'Zix",
+      "type": "counters",
+      "lane": "jungle",
+      "score": 0.5
+    },
+    {
+      "source": "Lee Sin",
+      "target": "Amumu",
+      "type": "counters",
+      "lane": "jungle",
+      "score": 0.6
+    },
+    {
+      "source": "Lee Sin",
+      "target": "Zac",
+      "type": "counters",
+      "lane": "jungle",
+      "score": 0.5
+    },
+    {
+      "source": "Lee Sin",
+      "target": "Sejuani",
+      "type": "counters",
+      "lane": "jungle",
+      "score": 0.5
+    },
+    {
+      "source": "Graves",
+      "target": "Amumu",
+      "type": "counters",
+      "lane": "jungle",
+      "score": 0.6
+    },
+    {
+      "source": "Graves",
+      "target": "Sejuani",
+      "type": "counters",
+      "lane": "jungle",
+      "score": 0.5
+    },
+    {
+      "source": "Graves",
+      "target": "Zac",
+      "type": "counters",
+      "lane": "jungle",
+      "score": 0.5
+    },
+    {
+      "source": "Elise",
+      "target": "Amumu",
+      "type": "counters",
+      "lane": "jungle",
+      "score": 0.6
+    },
+    {
+      "source": "Elise",
+      "target": "Sejuani",
+      "type": "counters",
+      "lane": "jungle",
+      "score": 0.5
+    },
+    {
+      "source": "Elise",
+      "target": "Zac",
+      "type": "counters",
+      "lane": "jungle",
+      "score": 0.5
+    },
+    {
+      "source": "Sejuani",
+      "target": "Master Yi",
+      "type": "counters",
+      "lane": "jungle",
+      "score": 0.5
+    },
+    {
+      "source": "Nocturne",
+      "target": "Master Yi",
+      "type": "counters",
+      "lane": "jungle",
+      "score": 0.5
+    },
+    {
+      "source": "Draven",
+      "target": "Vayne",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.7
+    },
+    {
+      "source": "Draven",
+      "target": "Kog'Maw",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.7
+    },
+    {
+      "source": "Draven",
+      "target": "Twitch",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.6
+    },
+    {
+      "source": "Draven",
+      "target": "Zeri",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.6
+    },
+    {
+      "source": "Draven",
+      "target": "Jinx",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.5
+    },
+    {
+      "source": "Draven",
+      "target": "Kai'Sa",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.5
+    },
+    {
+      "source": "Caitlyn",
+      "target": "Vayne",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.6
+    },
+    {
+      "source": "Caitlyn",
+      "target": "Kai'Sa",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.6
+    },
+    {
+      "source": "Caitlyn",
+      "target": "Twitch",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.6
+    },
+    {
+      "source": "Caitlyn",
+      "target": "Samira",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.6
+    },
+    {
+      "source": "Caitlyn",
+      "target": "Kog'Maw",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.5
+    },
+    {
+      "source": "Caitlyn",
+      "target": "Zeri",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.5
+    },
+    {
+      "source": "Lucian",
+      "target": "Vayne",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.6
+    },
+    {
+      "source": "Lucian",
+      "target": "Kog'Maw",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.6
+    },
+    {
+      "source": "Lucian",
+      "target": "Twitch",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.5
+    },
+    {
+      "source": "Lucian",
+      "target": "Zeri",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.5
+    },
+    {
+      "source": "Tristana",
+      "target": "Kog'Maw",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.6
+    },
+    {
+      "source": "Tristana",
+      "target": "Twitch",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.5
+    },
+    {
+      "source": "Samira",
+      "target": "Jhin",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.5
+    },
+    {
+      "source": "Miss Fortune",
+      "target": "Aphelios",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.5
+    },
+    {
+      "source": "Sivir",
+      "target": "Blitzcrank",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.7
+    },
+    {
+      "source": "Sivir",
+      "target": "Thresh",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.6
+    },
+    {
+      "source": "Sivir",
+      "target": "Nautilus",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.5
+    },
+    {
+      "source": "Ezreal",
+      "target": "Blitzcrank",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.6
+    },
+    {
+      "source": "Ezreal",
+      "target": "Thresh",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.5
+    },
+    {
+      "source": "Ezreal",
+      "target": "Nautilus",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.5
+    },
+    {
+      "source": "Morgana",
+      "target": "Blitzcrank",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.8
+    },
+    {
+      "source": "Morgana",
+      "target": "Thresh",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.7
+    },
+    {
+      "source": "Morgana",
+      "target": "Leona",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.7
+    },
+    {
+      "source": "Morgana",
+      "target": "Nautilus",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.7
+    },
+    {
+      "source": "Morgana",
+      "target": "Rakan",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.5
+    },
+    {
+      "source": "Braum",
+      "target": "Draven",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.6
+    },
+    {
+      "source": "Braum",
+      "target": "Jhin",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.6
+    },
+    {
+      "source": "Braum",
+      "target": "Caitlyn",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.5
+    },
+    {
+      "source": "Braum",
+      "target": "Ashe",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.5
+    },
+    {
+      "source": "Braum",
+      "target": "Jinx",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.5
+    },
+    {
+      "source": "Braum",
+      "target": "Xayah",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.5
+    },
+    {
+      "source": "Janna",
+      "target": "Leona",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.6
+    },
+    {
+      "source": "Janna",
+      "target": "Nautilus",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.6
+    },
+    {
+      "source": "Janna",
+      "target": "Alistar",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.6
+    },
+    {
+      "source": "Janna",
+      "target": "Samira",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.6
+    },
+    {
+      "source": "Janna",
+      "target": "Rakan",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.5
+    },
+    {
+      "source": "Leona",
+      "target": "Kog'Maw",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.6
+    },
+    {
+      "source": "Leona",
+      "target": "Twitch",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.6
+    },
+    {
+      "source": "Leona",
+      "target": "Soraka",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.6
+    },
+    {
+      "source": "Leona",
+      "target": "Zeri",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.5
+    },
+    {
+      "source": "Blitzcrank",
+      "target": "Soraka",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.6
+    },
+    {
+      "source": "Blitzcrank",
+      "target": "Kog'Maw",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.6
+    },
+    {
+      "source": "Blitzcrank",
+      "target": "Yuumi",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.5
+    },
+    {
+      "source": "Blitzcrank",
+      "target": "Twitch",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.5
+    },
+    {
+      "source": "Nautilus",
+      "target": "Kog'Maw",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.5
+    },
+    {
+      "source": "Nautilus",
+      "target": "Twitch",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.5
+    },
+    {
+      "source": "Nautilus",
+      "target": "Samira",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.5
+    },
+    {
+      "source": "Alistar",
+      "target": "Samira",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.6
+    },
+    {
+      "source": "Alistar",
+      "target": "Kog'Maw",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.5
+    },
+    {
+      "source": "Milio",
+      "target": "Leona",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.6
+    },
+    {
+      "source": "Milio",
+      "target": "Nautilus",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.6
+    },
+    {
+      "source": "Milio",
+      "target": "Thresh",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.5
+    },
+    {
+      "source": "Lulu",
+      "target": "Samira",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.6
+    },
+    {
+      "source": "Lulu",
+      "target": "Pyke",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.5
+    },
+    {
+      "source": "Pyke",
+      "target": "Soraka",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.5
+    },
+    {
+      "source": "Renata Glasc",
+      "target": "Samira",
+      "type": "counters",
+      "lane": "bot",
+      "score": 0.5
+    },
+    {
+      "source": "Lucian",
+      "target": "Nami",
+      "type": "synergy",
+      "score": 0.8
+    },
+    {
+      "source": "Lucian",
+      "target": "Braum",
+      "type": "synergy",
+      "score": 0.6
+    },
+    {
+      "source": "Kog'Maw",
+      "target": "Lulu",
+      "type": "synergy",
+      "score": 0.9
+    },
+    {
+      "source": "Kog'Maw",
+      "target": "Braum",
+      "type": "synergy",
+      "score": 0.6
+    },
+    {
+      "source": "Kog'Maw",
+      "target": "Milio",
+      "type": "synergy",
+      "score": 0.6
+    },
+    {
+      "source": "Twitch",
+      "target": "Lulu",
+      "type": "synergy",
+      "score": 0.7
+    },
+    {
+      "source": "Twitch",
+      "target": "Yuumi",
+      "type": "synergy",
+      "score": 0.6
+    },
+    {
+      "source": "Zeri",
+      "target": "Lulu",
+      "type": "synergy",
+      "score": 0.7
+    },
+    {
+      "source": "Zeri",
+      "target": "Yuumi",
+      "type": "synergy",
+      "score": 0.7
+    },
+    {
+      "source": "Jinx",
+      "target": "Thresh",
+      "type": "synergy",
+      "score": 0.6
+    },
+    {
+      "source": "Jinx",
+      "target": "Leona",
+      "type": "synergy",
+      "score": 0.6
+    },
+    {
+      "source": "Jinx",
+      "target": "Braum",
+      "type": "synergy",
+      "score": 0.6
+    },
+    {
+      "source": "Xayah",
+      "target": "Rakan",
+      "type": "synergy",
+      "score": 0.9
+    },
+    {
+      "source": "Kai'Sa",
+      "target": "Nautilus",
+      "type": "synergy",
+      "score": 0.7
+    },
+    {
+      "source": "Kai'Sa",
+      "target": "Leona",
+      "type": "synergy",
+      "score": 0.7
+    },
+    {
+      "source": "Kai'Sa",
+      "target": "Alistar",
+      "type": "synergy",
+      "score": 0.6
+    },
+    {
+      "source": "Kai'Sa",
+      "target": "Rakan",
+      "type": "synergy",
+      "score": 0.6
+    },
+    {
+      "source": "Samira",
+      "target": "Alistar",
+      "type": "synergy",
+      "score": 0.7
+    },
+    {
+      "source": "Samira",
+      "target": "Nautilus",
+      "type": "synergy",
+      "score": 0.7
+    },
+    {
+      "source": "Samira",
+      "target": "Rakan",
+      "type": "synergy",
+      "score": 0.6
+    },
+    {
+      "source": "Samira",
+      "target": "Leona",
+      "type": "synergy",
+      "score": 0.6
+    },
+    {
+      "source": "Miss Fortune",
+      "target": "Leona",
+      "type": "synergy",
+      "score": 0.6
+    },
+    {
+      "source": "Miss Fortune",
+      "target": "Nautilus",
+      "type": "synergy",
+      "score": 0.5
+    },
+    {
+      "source": "Aphelios",
+      "target": "Thresh",
+      "type": "synergy",
+      "score": 0.6
+    },
+    {
+      "source": "Aphelios",
+      "target": "Lulu",
+      "type": "synergy",
+      "score": 0.6
+    },
+    {
+      "source": "Caitlyn",
+      "target": "Lux",
+      "type": "synergy",
+      "score": 0.7
+    },
+    {
+      "source": "Caitlyn",
+      "target": "Morgana",
+      "type": "synergy",
+      "score": 0.6
+    },
+    {
+      "source": "Caitlyn",
+      "target": "Karma",
+      "type": "synergy",
+      "score": 0.5
+    },
+    {
+      "source": "Jhin",
+      "target": "Morgana",
+      "type": "synergy",
+      "score": 0.6
+    },
+    {
+      "source": "Jhin",
+      "target": "Karma",
+      "type": "synergy",
+      "score": 0.5
+    },
+    {
+      "source": "Ezreal",
+      "target": "Yuumi",
+      "type": "synergy",
+      "score": 0.6
+    },
+    {
+      "source": "Ezreal",
+      "target": "Karma",
+      "type": "synergy",
+      "score": 0.5
+    },
+    {
+      "source": "Ezreal",
+      "target": "Bard",
+      "type": "synergy",
+      "score": 0.5
+    },
+    {
+      "source": "Draven",
+      "target": "Thresh",
+      "type": "synergy",
+      "score": 0.7
+    },
+    {
+      "source": "Draven",
+      "target": "Leona",
+      "type": "synergy",
+      "score": 0.6
+    },
+    {
+      "source": "Draven",
+      "target": "Nautilus",
+      "type": "synergy",
+      "score": 0.6
+    },
+    {
+      "source": "Draven",
+      "target": "Blitzcrank",
+      "type": "synergy",
+      "score": 0.5
+    },
+    {
+      "source": "Vayne",
+      "target": "Lulu",
+      "type": "synergy",
+      "score": 0.7
+    },
+    {
+      "source": "Vayne",
+      "target": "Janna",
+      "type": "synergy",
+      "score": 0.6
+    },
+    {
+      "source": "Vayne",
+      "target": "Milio",
+      "type": "synergy",
+      "score": 0.5
+    },
+    {
+      "source": "Tristana",
+      "target": "Leona",
+      "type": "synergy",
+      "score": 0.5
+    },
+    {
+      "source": "Yasuo",
+      "target": "Malphite",
+      "type": "synergy",
+      "score": 0.8
+    },
+    {
+      "source": "Yasuo",
+      "target": "Alistar",
+      "type": "synergy",
+      "score": 0.6
+    },
+    {
+      "source": "Yasuo",
+      "target": "Rakan",
+      "type": "synergy",
+      "score": 0.6
+    },
+    {
+      "source": "Yasuo",
+      "target": "Zac",
+      "type": "synergy",
+      "score": 0.6
+    },
+    {
+      "source": "Yasuo",
+      "target": "Nautilus",
+      "type": "synergy",
+      "score": 0.5
+    },
+    {
+      "source": "Orianna",
+      "target": "Jarvan IV",
+      "type": "synergy",
+      "score": 0.7
+    },
+    {
+      "source": "Orianna",
+      "target": "Zac",
+      "type": "synergy",
+      "score": 0.7
+    },
+    {
+      "source": "Orianna",
+      "target": "Malphite",
+      "type": "synergy",
+      "score": 0.7
+    },
+    {
+      "source": "Orianna",
+      "target": "Sejuani",
+      "type": "synergy",
+      "score": 0.6
+    },
+    {
+      "source": "Orianna",
+      "target": "Amumu",
+      "type": "synergy",
+      "score": 0.6
+    },
+    {
+      "source": "Miss Fortune",
+      "target": "Amumu",
+      "type": "synergy",
+      "score": 0.7
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[project]
+name = "draftkit"
+version = "0.1.0"
+description = "League of Legends draft assistant: lane counters, bot-lane double counters, synergy suggestions"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+draftkit = "draftkit.cli:main"
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["draftkit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
